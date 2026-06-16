@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Settings
+Icon=org.gnome.Settings
+# gnome-control-center refuses to start unless XDG_CURRENT_DESKTOP contains
+# GNOME/Unity (it's "niri" here), so spoof it just for this launch.
+Exec=env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
+Terminal=false
+Type=Application
+StartupNotify=true
+Categories=GNOME;GTK;Settings;
+Keywords=Preferences;Settings;
+X-Ubuntu-Gettext-Domain=gnome-control-center-2.0

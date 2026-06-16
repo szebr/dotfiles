@@ -1,0 +1,75 @@
+/* Catppuccin Mocha + salmon/maroon (#eba0ac) accent, matching the niri focus ring. */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "FiraCode Nerd Font", "Noto Sans", monospace;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(30, 30, 46, 0.92);   /* base */
+    color: #cdd6f4;                       /* text */
+}
+
+/* Shared pill styling for every module. */
+#custom-niri-workspaces,
+#custom-dnd,
+#idle_inhibitor,
+#clock,
+#backlight,
+#wireplumber,
+#network,
+#battery,
+#tray {
+    padding: 0 10px;
+    margin: 4px 2px;
+    border-radius: 8px;
+    background: rgba(69, 71, 90, 0.5);    /* surface1 @ 50% */
+}
+
+/* Left: workspace + apps. The focused-app highlight (salmon) is drawn by the
+   script via pango markup, so keep the pill itself neutral. */
+#custom-niri-workspaces {
+    background: rgba(49, 50, 68, 0.6);    /* surface0 */
+}
+
+/* Center: clock as the salmon accent piece. */
+#clock {
+    background: rgba(235, 160, 172, 0.18);
+    color: #eba0ac;
+    font-weight: bold;
+}
+
+/* Right cluster: tint each with its own Catppuccin hue, salmon on hover. */
+#backlight   { color: #f9e2af; }   /* yellow  */
+#wireplumber { color: #cba6f7; }   /* mauve   */
+#network     { color: #94e2d5; }   /* teal    */
+#battery     { color: #a6e3a1; }   /* green   */
+#tray        { background: rgba(69, 71, 90, 0.5); }
+
+/* Caffeine / idle-inhibitor button: amber+highlighted when keeping awake. */
+#idle_inhibitor.activated   { color: #fab387; background: rgba(250, 179, 135, 0.18); }
+#idle_inhibitor.deactivated { color: #6c7086; }
+#idle_inhibitor:hover       { background: rgba(235, 160, 172, 0.22); color: #eba0ac; }
+
+/* DND toggle button: normal bell vs muted (dimmed) bell. */
+#custom-dnd.active { color: #cdd6f4; }
+#custom-dnd.dnd    { color: #6c7086; background: rgba(108, 112, 134, 0.18); }
+#custom-dnd:hover  { background: rgba(235, 160, 172, 0.22); color: #eba0ac; }
+
+#backlight:hover,
+#wireplumber:hover,
+#network:hover,
+#battery:hover,
+#clock:hover {
+    background: rgba(235, 160, 172, 0.22);
+    color: #eba0ac;
+}
+
+/* State colors take priority over the resting hues above. */
+#battery.warning  { color: #f9e2af; }
+#battery.critical { color: #f38ba8; }
+#battery.charging { color: #a6e3a1; }
+
+#network.disconnected { color: #f38ba8; }
+#wireplumber.muted    { color: #6c7086; }

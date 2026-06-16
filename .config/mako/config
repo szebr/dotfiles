@@ -1,0 +1,34 @@
+# mako notification daemon - Catppuccin Mocha, matched to niri focus-ring blue
+font=sans-serif 11
+background-color=#1e1e2e
+text-color=#cdd6f4
+border-color=#89b4fa
+border-size=2
+border-radius=10
+padding=12
+margin=14
+default-timeout=5000
+ignore-timeout=0
+anchor=top-right
+max-visible=5
+width=380
+height=140
+icons=1
+max-icon-size=48
+layer=overlay
+
+[urgency=low]
+border-color=#45475a
+default-timeout=4000
+
+[urgency=normal]
+border-color=#89b4fa
+
+[urgency=high]
+border-color=#f38ba8
+text-color=#f38ba8
+default-timeout=0
+
+# Right-click dismisses, left-click invokes the default action.
+[mode=do-not-disturb]
+invisible=1

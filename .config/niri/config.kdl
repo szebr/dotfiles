@@ -1,0 +1,389 @@
+// =====================================================
+// INPUT
+// =====================================================
+
+input {
+    warp-mouse-to-focus
+
+    keyboard {
+        xkb {
+            layout "us"
+            variant "colemak"
+            // Make Caps Lock act as a second Ctrl key.
+            options "ctrl:nocaps"
+        }
+    }
+
+    touchpad {
+        click-method "clickfinger"
+        tap
+        dwt
+        natural-scroll
+    }
+
+    // Focus follows the mouse with NO scroll cap: hovering any window focuses
+    // it and scrolls it fully into view, regardless of how far off-screen it
+    // is. (Omitting max-scroll-amount = unlimited auto-scroll.)
+    focus-follows-mouse
+
+    mouse
+}
+
+// =====================================================
+// LAYOUT
+// =====================================================
+
+layout {
+    gaps 14
+
+    // How much of the screen a freshly opened column takes.
+    default-column-width { proportion 0.35; }
+
+    // Alt+R cycles through these column widths.
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    // Alt+Shift+R cycles through these window heights (for stacked columns).
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    focus-ring {
+        off
+
+        width 1
+        // Salmon / pastel pink (Catppuccin "Maroon").
+        active-color "#eba0ac"
+        inactive-color "#45475a"
+    }
+
+    border {
+        width 1
+
+        active-color "#ed333b"
+    }
+    center-focused-column "never"
+}
+
+// Slow every animation down a touch (1.0 = default speed, higher = slower).
+animations {
+    slowdown 1.3
+}
+
+// Global blur tuning. Windows/layers opt in via background-effect { blur true }.
+// passes = blur strength, offset = sample spread, noise hides banding.
+blur {
+    on
+    passes 2
+    offset 5
+    noise 0.0
+    saturation 1.0
+}
+
+// Don't draw client-side decoration title bars when we can avoid them.
+prefer-no-csd
+
+// Environment for spawned apps. ELECTRON_OZONE_PLATFORM_HINT makes Electron
+// apps (Slack, VS Code, Discord, ...) use native Wayland instead of going
+// through Xwayland. "auto" = Wayland on a Wayland session.
+environment {
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
+
+// Where screenshots get saved.
+screenshot-path "~/Pictures/Screenshots/Screenshot-%Y-%m-%d-%H-%M-%S.png"
+
+// =====================================================
+// AUTOSTART
+// =====================================================
+
+// Propagate the Wayland session environment into the systemd user manager and
+// the D-Bus activation environment. WITHOUT THIS, D-Bus-activated services
+// (notably the xdg-desktop-portal GTK backend) start with no WAYLAND_DISPLAY
+// and die with "cannot open display" -- which breaks the bar, file pickers,
+// screenshots-in-apps, and slows Zen/Firefox to a crawl. Must run first.
+spawn-at-startup "sh" "-c" "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_RUNTIME_DIR; systemctl --user reset-failed xdg-desktop-portal.service xdg-desktop-portal-gtk.service 2>/dev/null; systemctl --user restart xdg-desktop-portal.service"
+
+spawn-at-startup "waybar"
+// Wallpaper. Run through `sh -c` so $HOME expands for any user. Drop your own
+// image at ~/Pictures/Wallpapers/niri-wallpaper.png (or edit this path).
+spawn-at-startup "sh" "-c" "swaybg -m fill -i \"$HOME/Pictures/Wallpapers/niri-wallpaper.png\""
+
+// NetworkManager tray applet (wifi/vpn menu in the bar's tray).
+spawn-at-startup "nm-applet" "--indicator"
+
+// Notifications, GUI password prompts, and idle locking.
+// These auto-start now; if the binary isn't installed yet niri just logs a
+// harmless warning, so they "just work" the moment you apt install them.
+spawn-at-startup "mako"
+spawn-at-startup "/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1"
+
+// Idle: lock after 5 min, blank screens after 10 min, and lock before sleep.
+spawn-at-startup "swayidle" "-w" "timeout" "300" "swaylock -f" "timeout" "600" "niri msg action power-off-monitors" "resume" "niri msg action power-on-monitors" "before-sleep" "swaylock -f"
+
+// X11 app support via Xwayland. niri auto-spawns xwayland-satellite on demand
+// when an X11 client connects, creates the X11 socket, and exports $DISPLAY
+// into the session -- no spawn-at-startup needed. niri expands ~ here.
+// If you installed xwayland-satellite system-wide (apt/pkg), change this to
+// "/usr/bin/xwayland-satellite". If you don't use X11 apps, delete this block.
+xwayland-satellite {
+    path "~/.cargo/bin/xwayland-satellite"
+}
+
+// =====================================================
+// KEYBINDS
+// =====================================================
+//
+// Direction cluster (Colemak physical keys):
+//
+//      U                up
+//      N   E   I        left  down  right
+//
+//   Alt        = focus
+//   Ctrl+Alt   = move
+//   Alt+Shift  = resize
+//
+// Press Alt+Shift+Slash at any time to see this list in an overlay.
+
+binds {
+    
+
+    // --- Help / launchers ---------------------------------------------
+    
+
+    
+    
+    
+    
+
+    // --- Window management --------------------------------------------
+    
+    
+    
+    
+    
+    
+    
+    
+
+    // --- Floating <-> tiling ------------------------------------------
+    // Toggle the focused window between the floating layer and the tiles.
+    
+    // Jump focus between the floating layer and the tiling layer.
+    
+
+    // --- FOCUS  (Alt + cluster) ---------------------------------------
+    
+    
+    
+    
+
+    // --- MOVE  (Alt+Shift + cluster) ----------------------------------
+    
+    
+    
+    
+
+    // --- RESIZE  (Alt+Ctrl + cluster) ---------------------------------
+    // N/I shrink/grow width, U/E grow/shrink height.
+    
+    
+    
+    
+
+    // --- Column stacking (niri's vertical-windows feature) ------------
+    // Smart consume/expel: pull the neighbouring window into this column,
+    // or if already stacked, push the focused window back out sideways.
+    
+    
+    // Move focus between windows stacked inside one column.
+    
+    
+    // Simpler one-direction variants (pull in from the right / expel out).
+    
+    
+
+    // --- Jump to ends of the row --------------------------------------
+    
+    
+
+    // --- Workspaces by number -----------------------------------------
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    // --- Screenshots (built into niri, no extra tools needed) ---------
+    
+    
+    
+
+    // --- Audio (wpctl / wireplumber) ----------------------------------
+    
+    
+    
+    
+
+    // --- Brightness (needs `brightnessctl`; -n keeps a floor so you can't
+    // blank the screen to 0) -------------------------------------------
+    
+    
+
+    // --- Session ------------------------------------------------------
+    
+    
+
+    // --- Help / launchers ---------------------------------------------
+    Alt+Shift+Slash { show-hotkey-overlay; }
+
+    Alt+T hotkey-overlay-title="Terminal"     { spawn "alacritty"; }
+    Alt+Return hotkey-overlay-title="Terminal"     { spawn "alacritty"; }
+    Ctrl+Space hotkey-overlay-title="App launcher"  { spawn "fuzzel"; }
+    Alt+D hotkey-overlay-title="App launcher"  { spawn "fuzzel"; }
+
+    // --- Window management --------------------------------------------
+    Alt+Q       { close-window; }
+    Alt+F       { maximize-column; }
+    Alt+Shift+F { fullscreen-window; }
+    Alt+C       { center-column; }
+    Alt+R       { switch-preset-column-width; }
+    Alt+Shift+R { switch-preset-window-height; }
+    Alt+W       { toggle-column-tabbed-display; }
+    Alt+O repeat=false { toggle-overview; }
+
+    // --- Floating <-> tiling ------------------------------------------
+    // Toggle the focused window between the floating layer and the tiles.
+    Alt+Shift+Space { toggle-window-floating; }
+    // Jump focus between the floating layer and the tiling layer.
+    Alt+Ctrl+Space  { switch-focus-between-floating-and-tiling; }
+
+    // --- FOCUS  (Alt + cluster) ---------------------------------------
+    Alt+N { focus-column-left; }
+    Alt+I { focus-column-right; }
+    Alt+U { focus-workspace-up; }
+    Alt+E { focus-workspace-down; }
+
+    // --- MOVE  (Ctrl+Alt + cluster) -----------------------------------
+    Ctrl+Alt+N { move-column-left; }
+    Ctrl+Alt+I { move-column-right; }
+    Ctrl+Alt+U { move-column-to-workspace-up; }
+    Ctrl+Alt+E { move-column-to-workspace-down; }
+
+    // --- RESIZE  (Alt+Shift + cluster) --------------------------------
+    // N/I shrink/grow width, U/E grow/shrink height.
+    Alt+Shift+N { set-column-width "-10%"; }
+    Alt+Shift+I { set-column-width "+10%"; }
+    Alt+Shift+U { set-window-height "+10%"; }
+    Alt+Shift+E { set-window-height "-10%"; }
+
+    // --- Column stacking (niri's vertical-windows feature) ------------
+    // Smart consume/expel: pull the neighbouring window into this column,
+    // or if already stacked, push the focused window back out sideways.
+    Alt+Ctrl+Shift+N { consume-or-expel-window-left; }
+    Alt+Ctrl+Shift+I { consume-or-expel-window-right; }
+    // Move focus between windows stacked inside one column.
+    Alt+Ctrl+Shift+U { focus-window-up; }
+    Alt+Ctrl+Shift+E { focus-window-down; }
+    // Simpler one-direction variants (pull in from the right / expel out).
+    Alt+Comma  { consume-window-into-column; }
+    Alt+Period { expel-window-from-column; }
+
+    // --- Jump to ends of the row --------------------------------------
+    Alt+Home { focus-column-first; }
+    Alt+End  { focus-column-last; }
+
+    // --- Workspaces by number -----------------------------------------
+    Alt+1 { focus-workspace 1; }
+    Alt+2 { focus-workspace 2; }
+    Alt+3 { focus-workspace 3; }
+    Alt+4 { focus-workspace 4; }
+    Alt+5 { focus-workspace 5; }
+    Alt+6 { focus-workspace 6; }
+    Alt+7 { focus-workspace 7; }
+    Alt+8 { focus-workspace 8; }
+    Alt+9 { focus-workspace 9; }
+
+    Alt+Shift+1 { move-column-to-workspace 1; }
+    Alt+Shift+2 { move-column-to-workspace 2; }
+    Alt+Shift+3 { move-column-to-workspace 3; }
+    Alt+Shift+4 { move-column-to-workspace 4; }
+    Alt+Shift+5 { move-column-to-workspace 5; }
+    Alt+Shift+6 { move-column-to-workspace 6; }
+    Alt+Shift+7 { move-column-to-workspace 7; }
+    Alt+Shift+8 { move-column-to-workspace 8; }
+    Alt+Shift+9 { move-column-to-workspace 9; }
+
+    // --- Screenshots (built into niri, no extra tools needed) ---------
+    Print       { screenshot; }
+    Ctrl+Print  { screenshot-screen; }
+    Alt+Print   { screenshot-window; }
+    // Region screenshot straight to the clipboard (grim + slurp + wl-copy).
+    Ctrl+Shift+4 hotkey-overlay-title="Screenshot region to clipboard" { spawn "sh" "-c" "$HOME/.config/niri/scripts/screenshot-region.sh"; }
+
+    // --- Screen recording (wf-recorder; toggle: press once to start, again
+    // to stop). Files saved to ~/Videos. Region mode needs `slurp`. --------
+    Alt+Shift+V hotkey-overlay-title="Record screen (toggle)" { spawn "sh" "-c" "$HOME/.config/niri/scripts/record-toggle.sh full"; }
+    Alt+Ctrl+V hotkey-overlay-title="Record region (toggle)" { spawn "sh" "-c" "$HOME/.config/niri/scripts/record-toggle.sh region"; }
+
+    // --- Audio (wpctl / wireplumber) ----------------------------------
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+
+    // --- Brightness (needs `brightnessctl`; -n keeps a floor so you can't
+    // blank the screen to 0) -------------------------------------------
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "set" "10%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "10%-"; }
+
+    // --- Notifications ------------------------------------------------
+    // Toggle mako do-not-disturb (mute/unmute all notifications).
+    Alt+Shift+D hotkey-overlay-title="Toggle Do Not Disturb" { spawn "sh" "-c" "$HOME/.config/niri/scripts/dnd-toggle.sh"; }
+
+    // --- Session ------------------------------------------------------
+    Alt+Shift+L hotkey-overlay-title="Lock the screen" { spawn "swaylock" "-f"; }
+    Alt+Shift+Q { quit; }
+}
+
+// =====================================================
+// WINDOW RULES
+// =====================================================
+
+window-rule {
+    geometry-corner-radius 20
+    clip-to-geometry true
+    background-effect {
+        blur true
+    }
+}
+
+// Blur behind the fuzzel app launcher (it uses the "launcher" layer namespace).
+layer-rule {
+    match namespace="^launcher$"
+    background-effect {
+        blur true
+    }
+}
+cursor {
+    xcursor-size 26
+}

@@ -1,0 +1,7 @@
+# Backups created by install.sh
+.dotfiles-backup-*/
+
+# OS / editor cruft
+*.swp
+*~
+.DS_Store

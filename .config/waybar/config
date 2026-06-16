@@ -1,0 +1,81 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 6,
+
+    "modules-left": ["custom/niri-workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["idle_inhibitor", "custom/dnd", "tray", "backlight", "wireplumber", "network", "battery"],
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "\uf0f4",
+            "deactivated": "\uf186"
+        },
+        "tooltip-format-activated": "Caffeine ON \u2014 idle/lock/sleep inhibited (click to disable)",
+        "tooltip-format-deactivated": "Caffeine OFF \u2014 normal idle/lock (click to keep awake)"
+    },
+
+    "custom/dnd": {
+        "exec": "$HOME/.config/waybar/dnd.sh",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 8,
+        "on-click": "$HOME/.config/niri/scripts/dnd-toggle.sh; pkill -RTMIN+8 waybar"
+    },
+
+    "custom/niri-workspaces": {
+        "exec": "$HOME/.config/waybar/niri-workspaces.sh",
+        "restart-interval": 2,
+        "return-type": "",
+        "on-scroll-up": "niri msg action focus-workspace-up",
+        "on-scroll-down": "niri msg action focus-workspace-down",
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "format-alt": "{:%Y-%m-%d %H:%M:%S}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "backlight": {
+        "format": "{icon} {percent}%",
+        "format-icons": ["\uf185"],
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-",
+        "tooltip": false
+    },
+
+    "wireplumber": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\uf026 muted",
+        "format-icons": ["\uf026", "\uf027", "\uf028"],
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip": false
+    },
+
+    "network": {
+        "format-wifi": "\uf1eb {essid} ({signalStrength}%)",
+        "format-ethernet": "\uf0e8 {ifname}",
+        "format-disconnected": "\uf127 off",
+        "tooltip-format": "{ifname}: {ipaddr}",
+        "on-click": "nm-connection-editor"
+    },
+
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7 {capacity}%",
+        "format-plugged": "\uf1e6 {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+    },
+
+    "tray": {
+        "icon-size": 18,
+        "spacing": 8
+    }
+}

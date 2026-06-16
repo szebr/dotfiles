@@ -1,0 +1,3 @@
+[window]
+# Background-only transparency (text stays fully opaque). 1.0 = opaque.
+opacity = 0.84
